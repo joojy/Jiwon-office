@@ -1318,6 +1318,7 @@ section { display: block; }
 }
 .tag.k-전시 { background: var(--plum-bg); border-color: #e4dbeb; color: #6a4b79; }
 .tag.k-행사 { background: var(--green-bg); border-color: #d9e7d5; color: #3f7149; }
+.tag.k-교통 { background: var(--sky-bg); border-color: #d7e6ef; color: #336b8d; }
 
 /* ---------- 기록 입력 폼 ---------- */
 .rec-form { display: flex; flex-direction: column; gap: 10px; }

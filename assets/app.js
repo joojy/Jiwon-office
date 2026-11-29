@@ -356,12 +356,12 @@
             '<div><div class="eyebrow">This week</div>' +
             '<h3 style="margin:6px 0 0;font-size:16px;letter-spacing:-.03em">이번 주 마감 · 우선 확인 ' +
             '<span class="memo-count">' + count + "</span></h3></div>" +
-            '<span class="hint">11.29 기준</span>' +
+            '<span class="hint">' + esc(D.meta.snapshot) + "</span>" +
           "</div>" +
           '<div class="list">' + listBody + "</div>" +
         "</section>" +
 
-        '<p class="foot">88미식&amp;까사드제주 중화권마케팅 · 청담루이 승인요청 · 11/29 06:38 스캔<br>' +
+        '<p class="foot">88미식&amp;까사드제주 중화권마케팅 · 청담루이 승인요청 · ' + esc(D.meta.scan) + "<br>" +
           "Jiwon Office for 주지원</p>" +
       "</div>";
   }
@@ -488,6 +488,11 @@
       return { done: acc.done + r.done, waiting: acc.waiting + r.waiting };
     }, { done: 0, waiting: 0 });
 
+    // 대기 건수는 데이터에서 계산 — 날마다 data.js만 갱신하면 화면 숫자가 따라옵니다.
+    var seoulN = A.items.filter(function (a) { return a.region === "서울"; }).length;
+    var busanN = A.items.filter(function (a) { return a.region === "부산"; }).length;
+    var pending = A.items.length + A.cheongdam.length + A.checks.length;
+
     var statRow = '<div class="stat-row">' +
       '<div class="stat tone-red"><b>' + totals.waiting + "</b><span>후기대기</span></div>" +
       '<div class="stat tone-green"><b>' + totals.done + "</b><span>후기완료</span></div>" +
@@ -504,12 +509,12 @@
         "</section>" +
         '<div class="sec-title"><h3>청담루이 · 승인요청</h3><span>대기 ' + A.cheongdam.length + "건</span></div>" +
         '<section class="card flat">' +
-          '<p style="margin:0 0 10px;font-size:11px;color:#6d6154;line-height:1.6">예약일이 11/26·11/28인데 아직 <b>대기</b>로 남은 건이 6건이에요. 오늘 처리하지 않으면 그대로 묵어요.</p>' +
+          '<p style="margin:0 0 10px;font-size:11px;color:#6d6154;line-height:1.6">' + esc(A.cheongdamNote) + "</p>" +
           cd +
         "</section>";
     } else if (state.assignTab === "check") {
       body = '' +
-        '<div class="sec-title"><h3>확인 필요</h3><span>기록이 어긋난 건</span></div>' +
+        '<div class="sec-title"><h3>확인 필요</h3><span>기록이 어긋난 건 · 직접 볼 건</span></div>' +
         '<section class="card flat">' + checks + "</section>";
     } else {
       body = '' +
@@ -519,7 +524,7 @@
         '<section class="card flat">' + regionBars(A.regions) + statRow + "</section>" +
         '<div class="callout" style="margin-top:14px">' +
           "<h4>후기가 병목이에요</h4>" +
-          "<p>후기대기 99건 중 제주가 52건으로 절반이 넘어요. 11월 마감이 하루 남았으니 3일 지난 건부터 DM을 돌리는 게 좋아 보여요.</p>" +
+          "<p>" + esc(D.close.callout) + "</p>" +
         "</div>";
     }
 
@@ -528,13 +533,13 @@
         roomCrumb("assign") +
         '<section class="card hero" style="padding-bottom:16px">' +
           '<div class="eyebrow">Assignment</div>' +
-          '<h2 style="font-size:20px">지금 처리 기다리는<br><b>24건</b>이 있어요</h2>' +
-          "<p>88미식 15건 · 청담루이 7건 · 확인 필요 2건</p>" +
+          '<h2 style="font-size:20px">지금 처리 기다리는<br><b>' + pending + "건</b>이 있어요</h2>" +
+          "<p>88미식 " + A.items.length + "건 · 청담루이 " + A.cheongdam.length + "건 · 확인 필요 " + A.checks.length + "건</p>" +
           '<div class="chips">' +
-            '<span class="chip tone-red"><i class="dot"></i>서울 14</span>' +
-            '<span class="chip tone-amber"><i class="dot"></i>부산 1</span>' +
-            '<span class="chip tone-plum"><i class="dot"></i>청담루이 7</span>' +
-            '<span class="chip tone-sky"><i class="dot"></i>확인 2</span>' +
+            '<span class="chip tone-red"><i class="dot"></i>서울 ' + seoulN + "</span>" +
+            '<span class="chip tone-amber"><i class="dot"></i>부산 ' + busanN + "</span>" +
+            '<span class="chip tone-plum"><i class="dot"></i>청담루이 ' + A.cheongdam.length + "</span>" +
+            '<span class="chip tone-sky"><i class="dot"></i>확인 ' + A.checks.length + "</span>" +
           "</div>" +
           '<div class="hint" style="margin-top:11px">신규배정건 ' + esc(A.updated) + "</div>" +
         "</section>" +
