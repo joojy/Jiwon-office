@@ -204,10 +204,10 @@ body {
   border-left: 1px solid #e3d5bf;
   background: none;
   font-family: inherit;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 750;
-  letter-spacing: .1em;
-  color: var(--ink-3);
+  letter-spacing: .08em;
+  color: var(--ink-2);
   white-space: nowrap;
   cursor: pointer;
 }
