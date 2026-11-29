@@ -4,26 +4,60 @@
 window.OFFICE = {
   meta: {
     appName: "Jiwon Office",
-    subtitle: "까사드제주 · 5개 파트 가동 중",
+    subtitle: "오피스 3실 · 집 2실",
     snapshot: "11.29 기준"
   },
 
+  /* 큰 두 영역 — 🏢 오피스(업무) / 🏠 집(개인 생활) */
+  zones: [
+    {
+      id: "office", emoji: "🏢", name: "오피스", sub: "까사드제주 · 88미식 업무",
+      tone: "sky", rooms: ["status", "approvals", "studio"]
+    },
+    {
+      id: "home", emoji: "🏠", name: "집", sub: "지원님 개인 생활",
+      tone: "green", rooms: ["jeju", "grow"]
+    }
+  ],
+
+  /* 방 목록 — 홈의 방 카드, 상단 탭, 지도 핀이 모두 이 목록에서 나옵니다.
+     x·y는 지도 이미지 위 핀 좌표(%). pin이 있으면 지도에 핀이 그려져요. */
+  rooms: [
+    {
+      id: "status", zone: "office", emoji: "📊", label: "체험단 현황실", short: "체험단",
+      pin: "체험단 현황", x: 29, y: 27,
+      summary: "제주·서울·부산 현황, 오늘·내일 방문", meta: "방문 8건 · 후기대기 99", tone: "red"
+    },
+    {
+      id: "approvals", zone: "office", emoji: "📥", label: "승인 대기실", short: "승인",
+      pin: "승인 대기", x: 44, y: 53,
+      summary: "신규배정 15건 · 청담루이 7건 · 확인 2건", meta: "대기 24건", tone: "amber"
+    },
+    {
+      id: "studio", zone: "office", emoji: "📱", label: "매칭 스튜디오", short: "스튜디오",
+      pin: "매칭 스튜디오", x: 17, y: 47,
+      summary: "체험단–사장님 매칭 웹앱 프로토타입", meta: "MVP · 테스트 34", tone: "sky"
+    },
+    {
+      id: "jeju", zone: "home", emoji: "🍊", label: "제주 생활실", short: "제주 생활",
+      pin: "제주 생활", x: 62, y: 41,
+      summary: "노형동 날씨, 냉장고 후보 4종, 연내 스케일링", meta: "", tone: "green"
+    },
+    {
+      id: "grow", zone: "home", emoji: "🌱", label: "자기계발실", short: "자기계발",
+      pin: "자기계발", x: 80, y: 53,
+      summary: "독서·운동·공부·사이드 목표 루틴 트래커", meta: "", tone: "plum"
+    }
+  ],
+
   chips: [
-    { text: "가동 5파트", tone: "green" },
+    { text: "오피스 3실", tone: "sky" },
+    { text: "집 2실", tone: "green" },
     { text: "승인 대기 15건", tone: "red" },
     { text: "11월 마감 D-1", tone: "red" }
   ],
 
-  /* 오피스 맵 핀 — 이미지 위 좌표(%) */
-  pins: [
-    { id: "status",   emoji: "📊", label: "체험단",     x: 20, y: 28 },
-    { id: "jeju",     emoji: "🍊", label: "제주 살림",  x: 45, y: 18 },
-    { id: "memo",     emoji: "📝", label: "메모",       x: 68, y: 22 },
-    { id: "studio",   emoji: "📱", label: "앱 스튜디오", x: 18, y: 52 },
-    { id: "approvals",emoji: "📥", label: "승인 대기",  x: 61, y: 64 }
-  ],
-
-  /* 이번 주 마감 · 우선 확인 */
+  /* 이번 주 마감 · 우선 확인 (id는 방 id — 방의 영역을 따라가요) */
   deadlines: [
     { id: "status",    title: "오늘 서울 방문 4건", meta: "11/29 · 11:30 따롱이훠궈 → 19:30 진전복삼계탕", tone: "red" },
     { id: "status",    title: "내일 서울 방문 4건", meta: "11/30 · 12:00 달맞이광장바베큐 → 19:00 팔팔솔막창", tone: "amber" },
@@ -242,9 +276,28 @@ window.OFFICE = {
     }
   },
 
+  /* 자기계발실 — 루틴·목표 트래커 (기본 예시 항목, 이후 지원님이 직접 추가·체크) */
+  grow: {
+    intro: "독서·운동·공부·사이드 목표를 한 곳에 두고 매일 체크해요. 항목은 직접 추가하고 지울 수 있고, 체크 기록은 이 기기에만 저장돼요.",
+    cats: [
+      { id: "read",  emoji: "📚", label: "독서", tone: "amber" },
+      { id: "move",  emoji: "🏃", label: "운동", tone: "green" },
+      { id: "study", emoji: "🧠", label: "공부", tone: "sky" },
+      { id: "side",  emoji: "🚀", label: "사이드", tone: "plum" }
+    ],
+    seeds: [
+      { id: "g1", cat: "read",  text: "매일 20분 책 읽기" },
+      { id: "g2", cat: "read",  text: "이번 달 책 한 권 마무리" },
+      { id: "g3", cat: "move",  text: "주 3회 30분 걷기" },
+      { id: "g4", cat: "study", text: "중국어 단어 20개 외우기" },
+      { id: "g5", cat: "study", text: "AI 공부 30분" },
+      { id: "g6", cat: "side",  text: "체험단 매칭 앱 다음 단계 정리" }
+    ]
+  },
+
   /* 메모 기본값 */
   memos: [
-    { id: "m1", text: "청담루이 승인요청 7건 — 예약 지난 5건부터 처리", done: false, tag: "승인" },
+    { id: "m1", text: "청담루이 승인요청 7건 — 예약 지난 6건부터 처리", done: false, tag: "승인" },
     { id: "m2", text: "MAT 신청자 L 12/4로 옮길 수 있는지 사장님께 답", done: false, tag: "확인" },
     { id: "m3", text: "남산등심 신청자 H 12/9 건 승인인지 취소인지 확인", done: false, tag: "확인" },
     { id: "m4", text: "냉장고 문폭 90cm 확인하고 852L로 주문", done: false, tag: "생활" },
