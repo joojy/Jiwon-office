@@ -30,7 +30,7 @@ python3 -m http.server 8765
 이 폴더의 내용을 저장소 루트에 올리고 Settings → Pages → Branch `main`, 폴더 `/ (root)`.
 모든 경로가 상대 경로(`assets/...`, `#hash`)라 하위 경로 배포에서도 동작합니다.
 
-- 공개 주소: <https://joojy.github.io/jiwon-office/>
+- 공개 주소: <https://joojy.github.io/Jiwon-office/> (저장소 이름이 `Jiwon-office`라 주소도 대소문자를 그대로 씁니다)
 - 검색엔진에는 잡히지 않도록 `noindex, nofollow`를 넣어 두었습니다 (링크를 아는 사람은 볼 수 있음).
 
 ## 공개본에서 가린 것
