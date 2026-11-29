@@ -6,6 +6,9 @@
   var GROW_KEY = "jiwon-office:grow:v2";
   var INVEST_KEY = "jiwon-office:invest:v1";
 
+  /* v2에서 쓰던 샘플 메모 — 이번 개편에서 뺀 항목. 저장된 기록에 남아 있으면 걸러 냅니다. */
+  var RETIRED_MEMOS = ["냉장고 문폭 90cm 확인하고 852L로 주문", "연내 스케일링 예약"];
+
   var ROOM = {};
   D.rooms.forEach(function (r) { ROOM[r.id] = r; });
 
@@ -84,6 +87,8 @@
           done: !!m.done,
           tag: m.tag ? String(m.tag) : ""
         };
+      }).filter(function (m) {
+        return RETIRED_MEMOS.indexOf(m.text) < 0;
       });
     } catch (e) {
       return D.memos.map(function (m) { return Object.assign({}, m); });
