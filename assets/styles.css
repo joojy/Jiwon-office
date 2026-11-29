@@ -146,11 +146,16 @@ body {
 /* ---------- tabs ---------- */
 .tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 5px 7px;
   padding: 4px 0 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab-break { flex: 0 0 100%; height: 0; margin: 0; padding: 0; }
 
 .tabs.fade-l { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px); mask-image: linear-gradient(to right, transparent 0, #000 22px); }
@@ -282,7 +287,8 @@ section { display: block; }
 
 .hero h2 b {
   background: linear-gradient(180deg, transparent 62%, #f6dfb6 62%);
-  padding: 0 2px;
+  padding: 0 1px;
+  margin: 0 -1px;
   font-weight: inherit;
 }
 
@@ -1173,4 +1179,266 @@ section { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .view-enter { animation: none; }
   .tab, .pin { transition: none; }
+}
+
+/* ============================================================
+   v3 — 오피스 3실(영업·배정·마감) / 집 3실(자기계발·AI 수익화·투자)
+   ============================================================ */
+
+/* ---------- 방 안 소분류 탭 ---------- */
+.sub {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  margin: 0 0 14px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, .82);
+  box-shadow: var(--shadow-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sub::-webkit-scrollbar { display: none; }
+.sub-b {
+  flex: 1 1 auto;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  color: var(--ink-2);
+  padding: 9px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.sub-b .em { font-size: 12px; }
+.sub-b b {
+  font-size: 9px;
+  font-weight: 750;
+  color: var(--ink-3);
+  background: #f4e9d7;
+  border-radius: 999px;
+  padding: 1px 5px;
+  line-height: 1.5;
+}
+.sub-b.on { background: #3a3128; color: #fffaf0; box-shadow: 0 8px 16px -12px rgba(50, 38, 24, .9); }
+.sub-b.on b { background: rgba(255, 250, 240, .18); color: #fffaf0; }
+
+/* ---------- 빈 공간 ---------- */
+.blank {
+  text-align: center;
+  padding: 26px 14px 22px;
+  border: 1.5px dashed #e6d6bf;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf4e8 100%);
+}
+.blank-ic {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 10px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: #f7eedd;
+  border: 1px solid #efe2cc;
+}
+.blank strong { display: block; font-size: 13px; letter-spacing: -.02em; }
+.blank p {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  word-break: keep-all;
+}
+
+.ghost-row { display: flex; gap: 6px; margin-top: 11px; }
+.ghost-field {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink-3);
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px dashed #e6d6bf;
+  background: #fffdf8;
+}
+
+/* ---------- 제주 날씨 · 소식 카드 (홈 집 섹션) ---------- */
+.jeju-card {
+  background:
+    radial-gradient(130% 120% at 100% 0%, #fbe7c6 0%, rgba(251, 231, 198, 0) 60%),
+    radial-gradient(120% 120% at 0% 100%, #eef4f8 0%, rgba(238, 244, 248, 0) 55%),
+    var(--card);
+}
+.news-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 15px 0 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.news { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; }
+.n-ic {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: #f7eedd;
+  border: 1px solid #efe2cc;
+}
+.n-body { flex: 1 1 auto; min-width: 0; }
+.n-body strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: -.02em;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.n-body span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.tag.k-전시 { background: var(--plum-bg); border-color: #e4dbeb; color: #6a4b79; }
+.tag.k-행사 { background: var(--green-bg); border-color: #d9e7d5; color: #3f7149; }
+
+/* ---------- 기록 입력 폼 ---------- */
+.rec-form { display: flex; flex-direction: column; gap: 10px; }
+.fld { display: block; }
+.fld > span {
+  display: block;
+  margin: 0 0 4px 3px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .03em;
+  color: var(--ink-3);
+}
+.fld.date { display: flex; align-items: center; gap: 8px; }
+.fld.date > span { flex: 0 0 auto; width: 32px; margin: 0; }
+.fld.date input { flex: 1 1 auto; }
+.fld input,
+.fld textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.fld textarea { resize: vertical; min-height: 74px; line-height: 1.55; }
+.fld input:focus,
+.fld textarea:focus {
+  border-color: var(--brown-soft);
+  box-shadow: 0 0 0 3px rgba(181, 144, 95, .16);
+}
+.solid {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  border-radius: 13px;
+  padding: 12px 14px;
+  background: #3a3128;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 680;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+.solid:active { transform: scale(.995); }
+.solid.copy { margin-top: 2px; }
+.solid.copy.done { background: var(--green); }
+
+/* ---------- 기록 리스트 ---------- */
+.rec {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px dashed var(--line);
+}
+.rec:first-child { border-top: 0; padding-top: 2px; }
+.rec-date {
+  flex: 0 0 auto;
+  min-width: 44px;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 9px;
+  background: #f6ecdb;
+  border: 1px solid #eee0c8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #7a5a33;
+}
+.rec-body { flex: 1 1 auto; min-width: 0; }
+.rec-body strong { display: block; font-size: 12.5px; letter-spacing: -.02em; word-break: break-word; }
+.rec-body p {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.rate {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 750;
+  padding: 4px 8px;
+  border-radius: 999px;
+  letter-spacing: -.02em;
+}
+.rate.pos { color: #3f7149; background: var(--green-bg); border: 1px solid #d9e7d5; }
+.rate.neg { color: #a2432f; background: var(--red-bg); border: 1px solid #f4d7cd; }
+
+/* ---------- Threads 초안 ---------- */
+.draft {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #efe2cc;
+  background: #fbf4e7;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- 방별 히어로 톤 ---------- */
+.close-hero {
+  background:
+    radial-gradient(120% 130% at 92% 0%, #f9e4d8 0%, rgba(249, 228, 216, 0) 58%),
+    radial-gradient(120% 120% at 0% 100%, #f4ecdf 0%, rgba(244, 236, 223, 0) 62%),
+    var(--card);
+}
+.invest-hero {
+  background:
+    radial-gradient(120% 130% at 92% 0%, #e6f0e2 0%, rgba(230, 240, 226, 0) 58%),
+    radial-gradient(120% 120% at 0% 100%, #f7f0e2 0%, rgba(247, 240, 226, 0) 62%),
+    var(--card);
 }
