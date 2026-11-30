@@ -24,8 +24,8 @@ window.OFFICE = {
   meta: {
     appName: "Jiwon Office",
     subtitle: "오피스 3실 · 집 3실",
-    snapshot: "2026-11-30 06:30 기준",
-    scan: "11/30 06:30 스캔"
+    snapshot: "2026-12-01 06:55 기준",
+    scan: "12/1 05:44 시트 조회"
   },
 
   /* 큰 두 영역 — 🏢 오피스(업무) / 🏠 집(개인 생활) */
@@ -51,12 +51,12 @@ window.OFFICE = {
     {
       id: "assign", zone: "office", emoji: "📋", label: "배정", short: "배정",
       pin: "배정", x: 31, y: 52,
-      summary: "오늘·내일 방문, 승인 대기, 후기 현황", meta: "대기 26건", tone: "amber"
+      summary: "오늘·내일 방문, 승인 대기, 후기 현황", meta: "대기 17건", tone: "amber"
     },
     {
       id: "close", zone: "office", emoji: "📊", label: "마감", short: "마감",
       pin: "마감", x: 20, y: 70,
-      summary: "11월 마감 진행률 · 지역별 집계", meta: "11월 D-0", tone: "red"
+      summary: "12월 마감 진행률 · 지역별 집계", meta: "12월 D-30", tone: "red"
     },
     {
       id: "grow", zone: "home", emoji: "🌱", label: "자기계발", short: "자기계발",
@@ -78,19 +78,19 @@ window.OFFICE = {
   chips: [
     { text: "오피스 3실", tone: "sky" },
     { text: "집 3실", tone: "green" },
-    { text: "승인 대기 26건", tone: "red" },
-    { text: "11월 마감 D-0", tone: "red" }
+    { text: "승인 대기 17건", tone: "red" },
+    { text: "12월 마감 D-30", tone: "amber" }
   ],
 
   /* 이번 주 마감 · 우선 확인 (id는 방 id — 방의 영역을 따라가요) */
   deadlines: [
-    { id: "assign", title: "오늘 서울 방문 4건", meta: "11/30 · 12:00 달맞이광장바베큐 → 19:00 팔팔솔막창", tone: "red" },
-    { id: "assign", title: "내일 서울 방문 1건 · 승인 대기 2건", meta: "12/1 · 화연산장 18:30 + 고기 연 12:00 · 팔팔솔막창 14:30", tone: "amber" },
-    { id: "assign", title: "88미식 승인 대기 15건", meta: "서울 14 · 부산 1 · 예약 12/1~12/30", tone: "red" },
-    { id: "assign", title: "청담루이 승인요청 7건", meta: "예약일이 지난 대기 6건 포함", tone: "amber" },
-    { id: "assign", title: "제주 체험단 빈칸 4행", meta: "예약일 지났는데 배정현황 없음 — 오늘 확인", tone: "amber" },
-    { id: "assign", title: "MAT 신청자 L 12/4 변경", meta: "사장님 반려 \"4일날로 옮길 수 있나요?\" — 재신청 미확인", tone: "amber" },
-    { id: "close",  title: "11월 마감 D-0 · 후기대기 95건", meta: "제주 48 · 서울 35 · 부산 12", tone: "red" }
+    { id: "assign", title: "오늘 서울 방문 2건", meta: "12/1 · 16:00 고기 연(승인 대기) → 18:30 화연산장", tone: "red" },
+    { id: "assign", title: "내일 서울 방문 1건", meta: "12/2 · 18:00 스니커버거 클럽", tone: "sky" },
+    { id: "assign", title: "88미식 승인 대기 6건", meta: "전부 서울 · 예약 12/1~12/23 · 11/30 승인 10건", tone: "red" },
+    { id: "assign", title: "청담루이 승인요청 5건", meta: "오늘(12/1) 예약 1건 · 12/3 일정변경 4건", tone: "amber" },
+    { id: "assign", title: "제주 체험단 빈칸 4행", meta: "예약일 11/17·11/20 지난 채 배정현황 없음", tone: "amber" },
+    { id: "assign", title: "이름 없는 배정현황 3칸", meta: "서울!H8·H52 방문예정 / H131 배정신청중 — 정리 필요", tone: "amber" },
+    { id: "close",  title: "12월 마감 D-30 · 후기대기 96건", meta: "제주 47 · 서울 37 · 부산 12", tone: "red" }
   ],
 
   /* 💼 영업 — 계약업장 및 상품명 (아직 데이터 없음) */
@@ -104,53 +104,48 @@ window.OFFICE = {
 
   /* 📋 배정 — 체험단 현황 + 승인 대기 통합 */
   assign: {
-    updated: "11/30 01:00 자동 갱신 · 06:30 조회",
-    summary: { total: 15, seoul: 14, busan: 1, cheongdam: 7, checks: 4 },
+    updated: "12/1 00:59 자동 갱신 · 05:44 조회",
+    summary: { total: 6, seoul: 6, busan: 0, cheongdam: 5, checks: 6 },
     today: {
-      label: "오늘 · 11/30 (월)",
-      note: "전부 서울 · 전부 방문예정",
+      label: "오늘 · 12/1 (화)",
+      note: "서울 2건 — 화연산장 방문예정 · 고기 연 16:00은 승인 대기",
       items: [
-        { time: "12:00", store: "달맞이광장바베큐 성수", kind: "체험단", name: "신청자 A" },
-        { time: "17:00", store: "골수(을지로점)", kind: "체험단", name: "신청자 D" },
-        { time: "17:30", store: "살롱순라", kind: "인플루언서", name: "신청자 C" },
-        { time: "19:00", store: "팔팔솔막창(충무로점)", kind: "체험단", name: "신청자 E" }
+        { time: "16:00", store: "고기 연", kind: "체험단", name: "신청자 J" },
+        { time: "18:30", store: "화연산장", kind: "체험단", name: "신청자 M" }
       ]
     },
     tomorrow: {
-      label: "내일 · 12/1 (화)",
-      note: "서울 3건 — 화연산장 방문예정 · 고기 연·팔팔솔막창 승인 대기",
+      label: "내일 · 12/2 (수)",
+      note: "서울 1건 · 방문예정",
       items: [
-        { time: "12:00", store: "고기 연", kind: "체험단", name: "신청자 J" },
-        { time: "14:30", store: "팔팔솔막창(충무로점)", kind: "체험단", name: "신청자 J" },
-        { time: "18:30", store: "화연산장", kind: "체험단", name: "신청자 M" }
+        { time: "18:00", store: "스니커버거 클럽", kind: "체험단", name: "신청자 G" }
       ]
     },
     regions: [
       {
         name: "제주", stores: 10, total: 70,
         counts: [
-          { label: "후기대기", value: 48, tone: "red" },
-          { label: "후기완료", value: 16, tone: "green" },
+          { label: "후기대기", value: 47, tone: "red" },
+          { label: "후기완료", value: 17, tone: "green" },
           { label: "방문예정", value: 2, tone: "sky" },
           { label: "빈칸", value: 4, tone: "amber" }
         ],
-        done: 16, waiting: 48
+        done: 17, waiting: 47
       },
       {
-        name: "서울", stores: 25, total: 88,
+        name: "서울", stores: 25, total: 83,
         counts: [
           { label: "방문예정", value: 15, tone: "sky" },
-          { label: "배정신청중", value: 14, tone: "amber" },
-          { label: "후기대기", value: 35, tone: "red" },
-          { label: "후기완료", value: 24, tone: "green" }
+          { label: "배정신청중", value: 5, tone: "amber" },
+          { label: "후기대기", value: 37, tone: "red" },
+          { label: "후기완료", value: 26, tone: "green" }
         ],
-        done: 24, waiting: 35
+        done: 26, waiting: 37
       },
       {
         name: "부산", stores: 3, total: 16,
         counts: [
-          { label: "방문예정", value: 2, tone: "sky" },
-          { label: "배정신청중", value: 1, tone: "amber" },
+          { label: "방문예정", value: 3, tone: "sky" },
           { label: "후기대기", value: 12, tone: "red" },
           { label: "후기완료", value: 1, tone: "green" }
         ],
@@ -158,67 +153,68 @@ window.OFFICE = {
       }
     ],
     items: [
-      { region: "서울", store: "남산등심", kind: "체험단", no: "5", name: "신청자 F", date: "12/5", time: "12:30", cell: "서울!H8" },
-      { region: "서울", store: "사유의 서재 남산 테라스", kind: "체험단", no: "2", name: "신청자 G", date: "12/4", time: "18:00", cell: "서울!H13" },
-      { region: "서울", store: "사유의 서재 남산 테라스", kind: "체험단", no: "3", name: "신청자 H", date: "12/5", time: "19:00", cell: "서울!H14" },
-      { region: "서울", store: "가배도(명동)", kind: "체험단", no: "3", name: "신청자 H", date: "12/5", time: "16:00", cell: "서울!H30" },
-      { region: "서울", store: "골수(을지로점)", kind: "체험단", no: "2", name: "신청자 I", date: "12/11", time: "17:00", cell: "서울!H36" },
-      { region: "서울", store: "팔팔솔막창(충무로점)", kind: "체험단", no: "4", name: "신청자 J", date: "12/1", time: "14:30", cell: "서울!H46" },
-      { region: "서울", store: "연타발(시청점)", kind: "체험단", no: "2", name: "신청자 F", date: "12/4", time: "12:30", cell: "서울!H52" },
-      { region: "서울", store: "소금 제면소 홍대점", kind: "체험단", no: "5", name: "신청자 I", date: "12/4", time: "17:00", cell: "서울!H77" },
-      { region: "서울", store: "고기 연", kind: "체험단", no: "5", name: "신청자 J", date: "12/1", time: "12:00", cell: "서울!H116" },
-      { region: "서울", store: "유즈라멘(안국)", kind: "체험단", no: "1", name: "신청자 H", date: "12/16", time: "19:00", cell: "서울!H121" },
-      { region: "서울", store: "살롱순라", kind: "체험단", no: "4", name: "신청자 H", date: "12/9", time: "19:00", cell: "서울!H131" },
-      { region: "서울", store: "화연산장", kind: "체험단", no: "3", name: "신청자 H", date: "12/30", time: "19:00", cell: "서울!H172" },
-      { region: "서울", store: "초원(도산대로점)", kind: "체험단", no: "1", name: "신청자 F", date: "12/3", time: "13:00", cell: "서울!H191" },
-      { region: "서울", store: "초원(도산대로점)", kind: "체험단", no: "3", name: "신청자 H", date: "12/23", time: "19:00", cell: "서울!H193" },
-      { region: "부산", store: "남포쭈꾸미", kind: "체험단", no: "3", name: "신청자 K", date: "12/3", time: "17:00", cell: "부산!H29" }
+      { region: "서울", store: "고기 연", kind: "체험단", no: "5", name: "신청자 J", date: "12/1", time: "16:00", cell: "서울!H116" },
+      { region: "서울", store: "남산등심", kind: "체험단", no: "4", name: "신청자 H", date: "12/9", time: "19:00", cell: "서울!H7" },
+      { region: "서울", store: "사유의 서재 남산 테라스", kind: "체험단", no: "2", name: "신청자 H", date: "12/13", time: "19:00", cell: "서울!H13" },
+      { region: "서울", store: "가배도(명동)", kind: "체험단", no: "3", name: "신청자 H", date: "12/13", time: "16:00", cell: "서울!H30" },
+      { region: "서울", store: "초원(도산대로점)", kind: "체험단", no: "1", name: "신청자 H", date: "12/23", time: "22:00", cell: "서울!H191" },
+      { region: "서울", store: "살롱순라", kind: "체험단", no: "4", name: "미확인", date: "", time: "", cell: "서울!H131" }
     ],
-    cheongdamNote: "예약일이 11/26·11/28인데 아직 대기로 남은 건이 6건이에요. 오늘 처리하지 않으면 그대로 묵어요.",
+    cheongdamNote: "11/30에 1건은 수락, 1건은 반대로 정리됐고 나머지 5건이 대기로 남았어요. 그중 1건은 오늘(12/1) 예약이고, 4건은 12/3으로 일정 변경을 요청한 상태예요.",
     cheongdam: [
-      { date: "11/26", name: "청담 신청자 A", reserve: "2026-11-26", followers: "", passed: true },
-      { date: "11/27", name: "청담 신청자 B", reserve: "2026-11-28", followers: "1,037", passed: true },
-      { date: "11/27", name: "청담 신청자 C", reserve: "2026-11-28", followers: "2,715", passed: true },
-      { date: "11/27", name: "청담 신청자 D", reserve: "2026-11-28", followers: "1,029", passed: true },
-      { date: "11/27", name: "청담 신청자 E", reserve: "2026-11-28", followers: "1,151", passed: true },
-      { date: "11/27", name: "청담 신청자 F", reserve: "2026-11-28", followers: "1,169", passed: true },
-      { date: "11/28", name: "청담 신청자 G", reserve: "2026-12-01", followers: "2,762", passed: false }
+      { date: "11/28", name: "청담 신청자 A", reserve: "2026-12-01", followers: "2,762", passed: false },
+      { date: "11/27", name: "청담 신청자 B", reserve: "2026-12-03", followers: "1,037", passed: false },
+      { date: "11/27", name: "청담 신청자 C", reserve: "2026-12-03", followers: "2,715", passed: false },
+      { date: "11/27", name: "청담 신청자 D", reserve: "2026-12-03", followers: "1,029", passed: false },
+      { date: "11/27", name: "청담 신청자 E", reserve: "2026-12-03", followers: "1,151", passed: false }
     ],
     checks: [
       {
+        title: "고기 연 · 신청자 J 오늘 16:00",
+        meta: "12/1 16:00 방문 · 11/30 18:09 웹링크 반려 뒤 16:00 재신청 · 승인 대기",
+        body: "오늘 16:00 방문 건인데 아직 배정신청중이에요. 12:00으로 신청했다가 \"오후 4시 영업시작\" 사유로 반려돼 16:00으로 다시 들어왔고, 승인은 아직이에요. 오전 중 승인하지 않으면 오늘 방문이 비어요.",
+        tag: "오늘 승인"
+      },
+      {
+        title: "청담루이 · 오늘(12/1) 예약 1건",
+        meta: "청담 신청자 A 예약 12/1 · 요청 11/28 · 팔로워 2,762 · 12/3 일정변경 4건도 대기",
+        body: "오늘 예약인데 승인 대기로 남아 있어요. 12/3로 일정 변경을 요청한 4건(청담 신청자 B~E)도 함께 대기 중이에요. 11/30에 1건은 수락, 1건은 반대로 정리됐어요.",
+        tag: "오늘 예약"
+      },
+      {
         title: "제주 체험단 빈칸 4행",
-        meta: "예약일 11/17·11/20 · 배정현황 비어 있음",
+        meta: "예약일 11/17·11/20 · 배정현황 비어 있음 (11~14일 경과)",
         body: "더맛있는족발보쌈(11/20 21:00), 오아시스조개(11/17 19:00, 11/20 14:30 2행)가 예약일이 지났는데 배정현황이 비어 있어요. 방문했는지 후기 대상인지 확인해서 채워야 해요.",
         tag: "빈칸 확인"
       },
       {
-        title: "MAT · 신청자 L 12/3 → 12/4",
-        meta: "11/28 14:36 웹링크 반려 · 재신청 미확인",
-        body: "사장님 사유: “나 쉬는날이에요 ㅠㅠㅠ 4일날로 옮길수있나요?” 같은 사람의 함덕연옥(12/16 13:00)·계절식탁(12/10 13:00)은 승인됐지만, MAT 12/3 18:00 건만 시트에서 빠진 채입니다. 12/4 재신청이 들어왔는지 확인이 필요해요.",
-        tag: "재신청 확인"
-      },
-      {
-        title: "남산등심 · 신청자 H 12/9 19:00",
-        meta: "11/29 신규배정건에서 사라짐 · 오늘도 기록 없음",
-        body: "신규배정건(서울!H7)에 있던 행이 이름·일시·링크·상태까지 비워졌는데, 승인로그에 승인·반려·취소 기록이 없고 서울 탭에서도 방문예정으로 옮겨가지 않았어요. 승인된 건지 취소된 건지 확인이 필요해요.",
+        title: "이름 없는 배정현황 3칸",
+        meta: "서울!H8·H52 방문예정 / 서울!H131 배정신청중 — 이름·일정 없음",
+        body: "11/30에 남산등심·연타발의 NANNAN 건과 살롱순라 오지정 건이 삭제되면서 배정현황 칸만 남았어요. 살롱순라 서울!H131은 신규배정건에도 빈 이름으로 올라와 있어요. 칸을 비우거나 다시 채워야 해요.",
         tag: "상태 불일치"
       },
       {
-        title: "돈백꽃 · 신청자 N 12/14 12:00",
-        meta: "돈백꽃 중화권마케팅 승인요청 · 11/29 요청 · 팔로워 2,131",
-        body: "88미식·청담루이와 따로 돈백꽃 신제주점 승인요청에 새 대기 1건이 들어왔어요. 같은 시트의 12/16 20:00 건은 11/29 수락 처리됐고, 이 건만 대기로 남아 있어요.",
-        tag: "신규 대기"
+        title: "사유의 서재 · 신청자 G 재신청 미확인",
+        meta: "11/30 18:20 웹링크 반려 · 사유 \"12월 일, 월, 화 요일만 예약 가능\"",
+        body: "12/4 18:00 건이 반려됐고, 같은 업장의 신청자 H 건은 12/13 19:00으로 다시 신청돼 대기 중이에요. 신청자 G의 새 일정은 아직 시트에 없어요.",
+        tag: "재신청 확인"
+      },
+      {
+        title: "MAT · 신청자 L 12/4 재신청 없음",
+        meta: "MAT 시트 11/28 이후 변경 없음 · 승인요청엔 12/3 18:00만",
+        body: "사장님이 \"4일날로 옮길 수 있나요\"라고 한 건이 아직 12/3 18:00으로 남아 있어요. 같은 사람의 함덕연옥(12/16 13:00)·계절식탁(12/10 13:00)은 승인된 상태예요.",
+        tag: "재신청 확인"
       }
     ]
   },
 
   /* 📊 마감 — 11월 마감 현황 (진행률·지역 집계는 assign.regions로 계산) */
   close: {
-    month: "11월",
-    dday: "D-0",
-    deadline: "11/30 (월)",
-    note: "11월 30일이 이번 달 마지막 날이에요. 후기완료 41건 / 후기대기 95건 — 오늘 안에 처리할 건부터 추려야 해요.",
-    callout: "후기대기 95건 중 제주가 48건으로 절반이 넘어요. 오늘이 11월 마감일이니 3일 지난 건부터 DM을 돌리는 게 좋아 보여요.",
+    month: "12월",
+    dday: "D-30",
+    deadline: "12/31 (목)",
+    note: "12월이 시작됐어요. 후기완료 44건 / 후기대기 96건 — 11월 예약분이 아직 대기로 남아 있으니 오래된 건부터 정리해요.",
+    callout: "후기대기 96건 중 제주가 47건이에요. 11월 예약분이 지난 채 남은 건부터 DM을 돌리는 게 좋아 보여요.",
     blank: {
       title: "리포트 · 추가계약 안내는 아직 없어요",
       body: "정산 리포트와 추가계약 안내가 생기면 이 자리에 바로 올라옵니다."
@@ -286,38 +282,38 @@ window.OFFICE = {
   jeju: {
     weather: {
       place: "제주시 노형동",
-      temp: "10",
-      high: "최고 17°",
-      low: "최저 8°",
-      sky: "맑음",
-      feels: "체감 5° · 남풍 15km/h · 오후 26~29km/h",
+      temp: "14",
+      high: "최고 18°",
+      low: "최저 13°",
+      sky: "구름 조금",
+      feels: "체감 11° · 남서풍 15km/h · 습도 87%",
       dust: "좋음",
-      dustDetail: "PM10 10 · PM2.5 7",
+      dustDetail: "PM10 21 · PM2.5 6",
       rain: "강수확률 0%",
-      sun: "일출 07:18 · 일몰 17:26",
-      observed: "11/30 06:24 기준 · Weather (Apple) · AirKorea"
+      sun: "일출 07:19 · 일몰 17:26",
+      observed: "12/1 06:50 기준 · Weather (Apple) · AirKorea"
     },
     newsTitle: "제주 소식",
-    newsNote: "11/30 확인",
+    newsNote: "12/1 확인",
     news: [
       {
-        emoji: "🎄", tag: "행사",
-        title: "제주시 탐라광장 · 서귀포 1호광장 성탄트리 점등",
-        meta: "11/29 점등식 ~ 12/31 · 저녁에 보기 좋아요 · 무료"
+        emoji: "💡", tag: "생활",
+        title: "오늘부터 제주 '탐라는 전기예보' — 남는 전기 쓰면 요금 반값",
+        meta: "12/1 시행 · 오전 10시~오후 4시 예보 시간 할인 · 한전ON에서 신청"
       },
       {
-        emoji: "✈️", tag: "교통",
-        title: "11/28 강풍 해제 — 제주공항 정상 운항",
-        meta: "결항 83편·지연 155편 뒤 11/29 07시 강풍경보 해제 · 이후 정상 운항"
+        emoji: "🚧", tag: "나들이",
+        title: "제주 만장굴 12/1~4 시설 정비로 임시 휴관 · 12/5 재개장",
+        meta: "제주도 세계유산본부 · 입구 손잡이·보행로 정비 · 방문 계획 있으면 날짜 확인"
       }
     ]
   },
 
   /* 📝 메모 기본값 */
   memos: [
-    { id: "m1", text: "청담루이 승인요청 7건 — 예약 지난 6건부터 처리", done: false, tag: "승인" },
-    { id: "m2", text: "MAT 신청자 L 12/4로 옮길 수 있는지 사장님께 답", done: false, tag: "확인" },
+    { id: "m1", text: "청담루이 오늘(12/1) 예약 1건 — 승인 먼저", done: false, tag: "승인" },
+    { id: "m2", text: "고기 연 16:00 오늘 방문 — 승인 났는지 확인", done: false, tag: "확인" },
     { id: "m3", text: "제주 체험단 빈칸 4행 — 방문·후기 여부 확인해 배정현황 채우기", done: false, tag: "확인" },
-    { id: "m4", text: "11월 후기대기 95건 — 오늘이 마감일, 3일 지난 건부터 DM", done: false, tag: "후기" }
+    { id: "m4", text: "후기대기 96건 — 11월 예약분부터 DM", done: false, tag: "후기" }
   ]
 };
