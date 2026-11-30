@@ -51,7 +51,7 @@ window.OFFICE = {
     {
       id: "assign", zone: "office", emoji: "📋", label: "배정", short: "배정",
       pin: "배정", x: 31, y: 52,
-      summary: "오늘·내일 방문, 승인 대기, 후기 현황", meta: "대기 17건", tone: "amber"
+      summary: "오늘·내일 방문, 승인 대기, 후기 현황", meta: "대기 18건", tone: "amber"
     },
     {
       id: "close", zone: "office", emoji: "📊", label: "마감", short: "마감",
@@ -78,7 +78,7 @@ window.OFFICE = {
   chips: [
     { text: "오피스 3실", tone: "sky" },
     { text: "집 3실", tone: "green" },
-    { text: "승인 대기 17건", tone: "red" },
+    { text: "승인 대기 18건", tone: "red" },
     { text: "12월 마감 D-30", tone: "amber" }
   ],
 
@@ -86,6 +86,7 @@ window.OFFICE = {
   deadlines: [
     { id: "assign", title: "오늘 서울 방문 2건", meta: "12/1 · 16:00 고기 연(승인 대기) → 18:30 화연산장", tone: "red" },
     { id: "assign", title: "내일 서울 방문 1건", meta: "12/2 · 18:00 스니커버거 클럽", tone: "sky" },
+    { id: "assign", title: "비비큐 체험단 오늘 첫날 2건", meta: "18:30 · 19:30 · 지역 미확인 — 확인 필요에 추가", tone: "amber" },
     { id: "assign", title: "88미식 승인 대기 6건", meta: "전부 서울 · 예약 12/1~12/23 · 11/30 승인 10건", tone: "red" },
     { id: "assign", title: "청담루이 승인요청 5건", meta: "오늘(12/1) 예약 1건 · 12/3 일정변경 4건", tone: "amber" },
     { id: "assign", title: "제주 체험단 빈칸 4행", meta: "예약일 11/17·11/20 지난 채 배정현황 없음", tone: "amber" },
@@ -105,10 +106,10 @@ window.OFFICE = {
   /* 📋 배정 — 체험단 현황 + 승인 대기 통합 */
   assign: {
     updated: "12/1 00:59 자동 갱신 · 05:44 조회",
-    summary: { total: 6, seoul: 6, busan: 0, cheongdam: 5, checks: 6 },
+    summary: { total: 6, seoul: 6, busan: 0, cheongdam: 5, checks: 7 },
     today: {
       label: "오늘 · 12/1 (화)",
-      note: "서울 2건 — 화연산장 방문예정 · 고기 연 16:00은 승인 대기",
+      note: "서울 2건 — 화연산장 방문예정 · 고기 연 16:00 승인 대기 · 비비큐 2건은 확인 필요에",
       items: [
         { time: "16:00", store: "고기 연", kind: "체험단", name: "신청자 J" },
         { time: "18:30", store: "화연산장", kind: "체험단", name: "신청자 M" }
@@ -204,6 +205,12 @@ window.OFFICE = {
         meta: "MAT 시트 11/28 이후 변경 없음 · 승인요청엔 12/3 18:00만",
         body: "사장님이 \"4일날로 옮길 수 있나요\"라고 한 건이 아직 12/3 18:00으로 남아 있어요. 같은 사람의 함덕연옥(12/16 13:00)·계절식탁(12/10 13:00)은 승인된 상태예요.",
         tag: "재신청 확인"
+      },
+      {
+        title: "비비큐 체험단 오늘 첫날 (다른 시트)",
+        meta: "12/1 시작 · 오늘 18:30 · 19:30 2건 · 챔피언꽃게/오아시스조개 시트",
+        body: "비비큐 체험단이 오늘부터 3개월 시작됐어요. 88미식 업장별 배정에 없는 업장이라 지역은 미확인이고, 오늘 18:30·19:30 두 건이 비비큐 진행중 탭에 있어요. 같은 탭에 TEST로 표시된 12/14 행도 있어 집계에서 빼야 해요.",
+        tag: "다른 시트"
       }
     ]
   },
